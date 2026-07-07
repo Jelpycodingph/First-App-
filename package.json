@@ -1,0 +1,56 @@
+{
+  "name": "timekeeping-system-by-clarenceo",
+  "productName": "Timekeeping System by Clarenceo",
+  "version": "1.1.0",
+  "description": "Offline attendance & payroll timekeeping desktop app",
+  "author": "Clarenceo",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "postinstall": "node scripts/fetch-vendor.js",
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:all": "electron-builder --win --mac"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.clarenceo.timekeepingsystem",
+    "productName": "Timekeeping System by Clarenceo",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "splash.html",
+      "assets/**/*",
+      "vendor/**/*",
+      "!**/*.map"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Timekeeping System by Clarenceo"
+    },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.business"
+    },
+    "dmg": {
+      "title": "Timekeeping System by Clarenceo"
+    }
+  }
+}
